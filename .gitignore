@@ -46,3 +46,9 @@ Desktop.ini
 # Python
 __pycache__/
 *.pyc
+
+# «ЭРА ЧЕЛОВЕКА» — кэш планов рендера (не плодим различия в git)
+assets/cinematic/build/
+assets/cinematic/clips/*.mp4
+.venv/
+assets/audio/score-manifest.wav

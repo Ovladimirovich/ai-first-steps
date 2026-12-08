@@ -29,3 +29,17 @@ ChatGPT (OpenAI), Алиса / Alice AI (Яндекс), GigaChat и Kandinsky (�
 * Remotion команде за `Studio` и `browser ensure`
 * MoviePy/Pillow за быстрый тракт 3-5 мин vs 50 мин Chrome
 * GitHub за free Actions (2000 мин/мес)
+
+## «ЭРА ЧЕЛОВЕКА» — кинематографический манифест
+
+| Что | Источник | Лицензия |
+|---|---|---|
+| Кей-арты `assets/cinematic/shots/*.jpg` | сгенерированы AI в этом проекте | CC0 |
+| Музыка `assets/audio/score-manifest.mp3` | синтез numpy, `tools/synth_score_manifest.py` | CC0 |
+| Голос `assets/audio/voice-manifesto/*.mp3` | TTS, один тембр | по условиям TTS-провайдера |
+| Шрифты Oswald, Montserrat | Google Fonts, `assets/fonts/` | OFL 1.1 |
+| Процедурные фоны (нейросеть, градиенты) | ffmpeg `gradients` | GPL-фильтр, файлов не содержит |
+| Свои клипы `assets/cinematic/clips/` | Pexels / Pixabay / авторские | по лицензии источника |
+
+Число «170 миллионов новых дел» — WEF *Future of Jobs Report 2025* (январь 2025):
+170 млн создаётся, 92 млн вытесняется, чистый прирост 78 млн к 2030 году.

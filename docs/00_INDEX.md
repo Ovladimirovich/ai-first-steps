@@ -13,6 +13,7 @@
 | [07_TIMELINE_VOICE.md](07_TIMELINE_VOICE.md) | Как работает таймлайн, озвучка, субтитры |
 | [08_TROUBLESHOOTING.md](08_TROUBLESHOOTING.md) | Node 24, No browser, OOM, антивирус, пути с кириллицей |
 | [09_CHARACTER_RENDER.md](09_CHARACTER_RENDER.md) | Мультфильм с персонажами: спрайты Бит/Маша, 25 фонов, камера, эмоции, `--workers` |
+| [10_MANIFEST.md](10_MANIFEST.md) | **«ЭРА ЧЕЛОВЕКА»** — кинематографический манифест: лозунги, саундтрек под удары, свои клипы из Pexels в нарезку |
 | [../README.md](../README.md) | Короткий старт для оригинала «Первые шаги в ИИ» |
 | [../README_PIXAR.md](../README_PIXAR.md) | Короткий старт для Pixar-версии |
 

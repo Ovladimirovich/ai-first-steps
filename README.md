@@ -4,6 +4,31 @@
 
 ![preview](pixar-style-preview.jpg)
 
+---
+
+## 🎬 «ЭРА ЧЕЛОВЕКА» — кинематографический манифест (новое)
+
+Фильм на 1:37 лозунгами, голос — ИИ от первого лица. «Я не заменю тебя. Я умножу тебя.»
+
+| Файл | Что |
+|---|---|
+| `preview/manifest-era-cheloveka-1080p.mp4` | Фильм 1920×1080, 2.39:1, 63 МБ |
+| `preview/manifest-era-cheloveka.mp4` | Тот же фильм в 720p, 15 МБ (для мессенджеров) |
+| `script/manifesto_era_cheloveka.md` | Сценарий, раскадровка, цвет и музыка по актам |
+| `docs/10_MANIFEST.md` | **Как собрать и как вставить свои кинокадры** |
+
+```bash
+python tools/build_manifest_timeline.py        # голос -> таймлайн + srt
+python tools/synth_score_manifest.py           # саундтрек под удары (CC0)
+python tools/build_manifest_video.py --width 1920 --height 1080 --crf 20 --fast
+```
+
+Свою нарезку (Pexels/Pixabay mp4) кладите в `assets/cinematic/clips/` —
+имена файлов с ключевыми словами `doctor`, `teacher`, `city`, `earth`, `hands`, `eye`
+подхватятся автоматически. Подробно: [docs/10_MANIFEST.md](docs/10_MANIFEST.md).
+
+---
+
 ## AI Video Factory (локальный прототип)
 
 В репозитории появился русскоязычный конвейер создания роликов поверх существующего FFmpeg-движка. Инструкция по запуску: [docs/factory/README.md](docs/factory/README.md), утверждённый план: [docs/factory/PLAN.md](docs/factory/PLAN.md). По умолчанию используется демо-сценарий и честно обозначенная тихая аудиозаглушка; для текста можно выбрать локальный llama.cpp или облачный GigaChat. Кадры рисуются прежним рендерером или загружаются для отдельной сцены, MP4 настоящий. Локальный запуск: `python -m factory --host 127.0.0.1` → `http://localhost:7860`.
