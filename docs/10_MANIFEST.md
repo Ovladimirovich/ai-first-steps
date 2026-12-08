@@ -7,8 +7,8 @@
 
 | Что | Файл |
 |---|---|
-| Фильм 1080p | `preview/manifest-era-cheloveka-1080p.mp4` |
-| Превью 720p (лёгкое) | `preview/manifest-era-cheloveka.mp4` |
+| Фильм 1080p | `preview/manifest-era-cheloveka-1080p.mp4` (66 МБ, 63 МБ на Drive) |
+| Превью 720p (лёгкое) | `preview/manifest-era-cheloveka.mp4` (15 МБ) |
 | Сценарий + раскадровка | `script/manifesto_era_cheloveka.md` |
 | Лозунги (единый источник) | `script/lines_manifest.json` |
 | Субтитры | `subtitles/ru-manifest.srt` |
@@ -34,6 +34,10 @@ python tools/build_manifest_video.py --width 1920 --height 1080 \
 
 # быстрая проверка за 2 минуты (720p):
 python tools/build_manifest_video.py --preview
+
+# готовый 1080p за ~3 минуты (кэш планов переиспользуется):
+python tools/build_manifest_video.py --width 1920 --height 1080 --crf 20 --fast \
+  --output preview/manifest-era-cheloveka-1080p.mp4
 ```
 
 Нужны только `Pillow`, `numpy`, `imageio-ffmpeg` (ffmpeg качается сам).
