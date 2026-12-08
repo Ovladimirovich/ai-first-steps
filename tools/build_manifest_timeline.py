@@ -21,6 +21,10 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 LINES = ROOT / "script" / "lines_manifest.json"
+# --variant v01 : другой тембр (raw-v01, voice-manifesto-v01, timing-manifest-v01)
+VARIANT = ""
+def _d(env_key, default, *parts):
+    return default
 RAW = ROOT / "assets" / "audio" / "voice-manifesto" / "raw"
 VOICE = ROOT / "assets" / "audio" / "voice-manifesto"
 OUT_TIMING = ROOT / "remotion" / "public" / "timing-manifest.json"
@@ -166,10 +170,23 @@ def mp3_dur(path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true", help="только показать найденные паузы и границы")
+    ap.add_argument("--variant", default="", help="суффикс альтернативного тембра: raw-v01 -> v01")
+    ap.add_argument("--out-timing", default="", help="куда писать timing json")
     args = ap.parse_args()
 
     by_id = {l["id"]: l for l in json.loads(LINES.read_text(encoding="utf-8"))}
     placed = []
+
+    global RAW, VOICE, OUT_TIMING, OUT_SRT, OUT_TRACK
+    if args.variant:
+        v = args.variant
+        RAW = RAW.with_name(f"raw-{v}")
+        VOICE = VOICE.with_name(f"voice-manifesto-{v}")
+        OUT_TIMING = OUT_TIMING.with_name(f"timing-manifest-{v}.json")
+        OUT_SRT = OUT_SRT.with_name(f"ru-manifest-{v}.srt")
+        OUT_TRACK = OUT_TRACK.with_name(f"voice_track-manifest-{v}.mp3")
+    if args.out_timing:
+        OUT_TIMING = Path(args.out_timing)
 
     for b, ids in BLOCKS:
         src = RAW / f"{b}.mp3"

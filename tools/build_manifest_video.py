@@ -531,6 +531,8 @@ def main():
     ap.add_argument("--fast", action="store_true",
                     help="1080p, кодирование veryfast — в 2-3 раза быстрее, слегка больше файл")
     ap.add_argument("--cache", default=None, help="папка кэша планов (по умолчанию assets/cinematic/build)")
+    ap.add_argument("--voice-track", default=str(VOICE),
+                    help="дорожка диктора; варианты глубины лежат в assets/audio/voice-manifesto/tracks")
     args = ap.parse_args()
 
     if args.preview and (args.width, args.height) == (1920, 1080):
@@ -608,7 +610,8 @@ def main():
     concat_txt = cache / "concat.txt"
     with concat_txt.open("w") as fh:
         for p, _ in clips:
-            fh.write(f"file '{p}'\n")
+            # concat демультиплексор разрешает пути относительно СПИСКА, поэтому абсолютные
+            fh.write(f"file '{Path(p).resolve()}'\n")
 
     # оверлеи: каждый появляется по таймингу, гаснет с задержкой
     inputs = ["-f", "concat", "-safe", "0", "-i", str(concat_txt)]
@@ -647,8 +650,8 @@ def main():
     # аудио: сводим голос и музыку в numpy с гарантированным потолком.
     # alimiter в некоторых сборках ffmpeg не держит потолок и даёт клиппинг на
     # декодировании/энкодинге AAC — поэтому потолок задаём сами, детерминированно.
-    mix_path = cache / "mix-final.wav"
-    peak_db = mix_audio(VOICE, SCORE, mix_path, total)
+    mix_path = cache / ("mix-final-%s.wav" % Path(args.voice_track).stem)
+    peak_db = mix_audio(Path(args.voice_track), SCORE, mix_path, total)
     print(f"аудио: голос+музыка -> {mix_path.name}, потолок {peak_db:.2f} dBFS")
     n_ov = len(ov_filters)
     audio_idx = 1 + n_ov

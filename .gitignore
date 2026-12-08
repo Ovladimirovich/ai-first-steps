@@ -52,3 +52,11 @@ assets/cinematic/build/
 assets/cinematic/clips/*.mp4
 .venv/
 assets/audio/score-manifest.wav
+
+# Голосовые варианты: тяжёлые рендеры и промежуточные дорожки (на Диске, не в Git)
+preview/depth/
+preview/depth_web/
+assets/audio/voice-manifesto/tracks/*.wav
+assets/audio/voice-manifesto/mixes/
+assets/audio/voice-manifesto/raw-v01/
+assets/audio/voice-test/
